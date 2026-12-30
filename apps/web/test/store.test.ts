@@ -77,10 +77,10 @@ describe('persistence', () => {
   it('stores the session and preferences across reloads', () => {
     const store = createAppStore();
     setSession(store, { playerId: 'p', sessionToken: 't', code: 'P4-ABCD' });
-    setPrefs(store, { name: 'Gabin', colorblind: true });
+    setPrefs(store, { name: 'Gabin' });
     const reloaded = createAppStore();
     expect(reloaded.getState().session?.code).toBe('P4-ABCD');
-    expect(reloaded.getState().prefs).toEqual({ name: 'Gabin', colorblind: true });
+    expect(reloaded.getState().prefs).toEqual({ name: 'Gabin' });
   });
 
   it('leaving a room clears the session and game state', () => {

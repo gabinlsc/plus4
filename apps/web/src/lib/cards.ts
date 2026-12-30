@@ -7,18 +7,12 @@ export const COLOR_LABEL: Record<CardColor, string> = {
   blue: 'bleu',
 };
 
-export const COLOR_VAR: Record<CardColor, string> = {
-  red: 'var(--uno-red)',
-  yellow: 'var(--uno-yellow)',
-  green: 'var(--uno-green)',
-  blue: 'var(--uno-blue)',
-};
-
+/** Tomate, citron, basilic, sardine. */
 export const COLOR_HEX: Record<CardColor, string> = {
-  red: '#ff4f4f',
-  yellow: '#ffc83d',
-  green: '#22b573',
-  blue: '#3d7bff',
+  red: '#cc3a28',
+  yellow: '#f2bc2e',
+  green: '#2f8450',
+  blue: '#2f55b5',
 };
 
 const VALUE_LABEL: Record<Exclude<CardValue, number>, string> = {

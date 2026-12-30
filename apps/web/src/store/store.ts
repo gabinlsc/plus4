@@ -29,7 +29,6 @@ export interface PlayedCard {
 
 export interface Prefs {
   readonly name: string;
-  readonly colorblind: boolean;
 }
 
 export interface AppState {
@@ -87,7 +86,7 @@ export function initialState(): AppState {
     emotes: {},
     shake: 0,
     closed: null,
-    prefs: { name: '', colorblind: false, ...read<Partial<Prefs>>(PREFS_KEY, {}) },
+    prefs: { name: '', ...read<Partial<Prefs>>(PREFS_KEY, {}) },
   };
 }
 

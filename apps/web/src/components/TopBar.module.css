@@ -1,0 +1,38 @@
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--on-wall);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 10px 0 0;
+  border: 0;
+  background: none;
+  font-weight: 650;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+.back:hover {
+  text-decoration: underline;
+}
+.back:focus-visible {
+  outline-color: var(--light);
+}
+.back img {
+  display: block;
+}
+@media (max-width: 600px) {
+  .bar {
+    gap: 6px;
+  }
+  .back {
+    padding-right: 0;
+  }
+}

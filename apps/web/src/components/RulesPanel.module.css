@@ -1,140 +1,109 @@
 .presets {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
 }
-
-@media (max-width: 520px) {
-  .presets {
-    grid-template-columns: 1fr;
-  }
-}
-
 .preset {
-  padding: 10px 12px;
-  border-radius: 14px;
-  border: var(--bd);
-  background: var(--paper);
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--shade);
   text-align: left;
-  color: var(--ink);
-  transition:
-    transform 0.15s var(--spring),
-    background 0.15s ease;
+  cursor: pointer;
 }
-
 .preset:hover:not(:disabled) {
-  transform: translate(1px, 1px);
+  background: var(--shade-hover);
 }
-
 .preset:disabled {
+  color: inherit;
   cursor: default;
 }
-
-.preset strong {
+.preset strong,
+.toggleText strong {
   display: block;
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
 }
-
-.preset span {
-  font-size: 12px;
-  color: var(--text-muted);
+.preset span,
+.toggleText span {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
 }
-
-.presetActive {
-  background: var(--banana);
+.presetActive,
+.presetActive:disabled,
+.presetActive:hover:not(:disabled) {
+  background: var(--ink);
+  color: #fff;
+}
+.presetActive span {
+  color: #cfd7ea;
 }
 
 .list {
-  display: grid;
+  columns: 2;
+  column-gap: 40px;
 }
-
 .toggle {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 10px 2px;
-  border-bottom: 2px dashed rgba(17, 17, 17, 0.25);
-}
-
-.toggle:last-child {
-  border-bottom: 0;
-}
-
-.toggleText strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.toggleText span {
-  font-size: 13px;
-  color: var(--text-muted);
+  padding: 11px 0;
+  break-inside: avoid;
 }
 
 .switch {
   position: relative;
-  width: 52px;
-  height: 30px;
   flex: none;
-  border-radius: 999px;
-  border: var(--bd);
-  background: #e9e6d8;
+  width: 56px;
+  height: 44px;
+  border: 0;
+  background: none;
   cursor: pointer;
-  transition: background 0.2s ease;
 }
-
-.switch:disabled {
-  cursor: default;
-  opacity: 0.6;
+.switch::before {
+  content: '';
+  position: absolute;
+  inset: 7px 0;
+  border-radius: 15px;
+  background: #7d879b;
+  transition: background-color 0.15s;
 }
-
 .switch::after {
   content: '';
   position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 20px;
-  height: 20px;
+  top: 11px;
+  left: 4px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: var(--paper);
-  border: 2px solid var(--ink);
-  transition: transform 0.2s var(--spring);
+  background: #fff;
+  transition: transform 0.15s;
 }
-
-.switchOn {
-  background: var(--mint);
+.switchOn::before {
+  background: var(--leaf);
 }
-
 .switchOn::after {
-  transform: translateX(22px);
+  transform: translateX(26px);
+}
+.switch:disabled {
+  cursor: default;
+}
+.switch:disabled:not(.switchOn)::before {
+  background: #b9bfcb;
 }
 
 .params {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
-  margin-top: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 14px;
+  margin-top: 14px;
 }
 
-.select {
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: var(--bd);
-  background: var(--paper);
-  color: var(--ink);
-  font-weight: 600;
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
-}
-
-.select:disabled {
-  cursor: default;
+@media (max-width: 820px) {
+  .list {
+    columns: 1;
+  }
 }

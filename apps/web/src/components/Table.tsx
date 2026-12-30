@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import type { ClientGameView } from '@uno/shared';
-import { COLOR_HEX } from '../lib/cards';
+import { COLOR_HEX, COLOR_LABEL } from '../lib/cards';
 import type { PlayedCard } from '../store/store';
 import { useAnchors } from './anchors';
 import { Card } from './Card';
+import { Motif } from './Motif';
 import styles from './Table.module.css';
 
 export interface TableProps {
@@ -11,13 +12,12 @@ export interface TableProps {
   readonly discard: readonly PlayedCard[];
   readonly canDraw: boolean;
   readonly drawLabel: string;
-  readonly colorblind: boolean;
   readonly onDraw: () => void;
 }
 
-export function Table({ view, discard, canDraw, drawLabel, colorblind, onDraw }: TableProps) {
+export function Table({ view, discard, canDraw, drawLabel, onDraw }: TableProps) {
   const anchors = useAnchors();
-  const glow = view.top.activeColor ? COLOR_HEX[view.top.activeColor] : 'var(--paper)';
+  const color = view.top.activeColor;
   const meId = view.me.id;
 
   /** Where a card played by `playerId` comes from, relative to the discard pile. */
@@ -33,41 +33,21 @@ export function Table({ view, discard, canDraw, drawLabel, colorblind, onDraw }:
 
   return (
     <div className={styles.table}>
-      <div className={styles.felt} />
       <svg
         className={`${styles.direction} ${view.direction === -1 ? styles.counter : ''}`}
-        viewBox="0 0 200 120"
-        aria-hidden="true"
+        viewBox="0 0 400 200"
+        role="img"
+        aria-label={view.direction === 1 ? 'On tourne vers la gauche' : 'On tourne vers la droite'}
       >
-        <defs>
-          <marker
-            id="arrow"
-            viewBox="0 0 10 10"
-            refX="5"
-            refY="5"
-            markerWidth="5"
-            markerHeight="5"
-            orient="auto"
-          >
-            <path d="M0,0 L10,5 L0,10 z" fill="#111" />
-          </marker>
-        </defs>
+        <path fill="none" stroke="currentColor" strokeWidth="6" d="M44 168C14 124 14 76 40 38" />
+        <path fill="currentColor" d="M54 18L52 52L26 36Z" />
         <path
-          d="M 30 60 A 70 48 0 0 1 170 60"
           fill="none"
-          stroke="#111"
-          strokeWidth="2.5"
-          strokeDasharray="4 6"
-          markerEnd="url(#arrow)"
+          stroke="currentColor"
+          strokeWidth="6"
+          d="M356 32C386 76 386 124 360 162"
         />
-        <path
-          d="M 170 60 A 70 48 0 0 1 30 60"
-          fill="none"
-          stroke="#111"
-          strokeWidth="2.5"
-          strokeDasharray="4 6"
-          markerEnd="url(#arrow)"
-        />
+        <path fill="currentColor" d="M346 182L348 148L374 164Z" />
       </svg>
 
       <button
@@ -87,12 +67,28 @@ export function Table({ view, discard, canDraw, drawLabel, colorblind, onDraw }:
             <Card card={null} />
           </span>
         ))}
-        <span className={styles.count}>{view.drawPileCount}</span>
-        {canDraw ? <span className={styles.drawHint}>{drawLabel}</span> : null}
+        <span className={`${styles.caption} ${canDraw ? styles.act : ''}`}>
+          {canDraw ? drawLabel : `${view.drawPileCount} cartes`}
+        </span>
       </button>
 
       <div className={styles.pile} ref={anchors.ref('discard')}>
-        <div className={styles.colorRing} style={{ background: glow }} aria-hidden="true" />
+        <div
+          className={styles.napkin}
+          style={{ background: color ? COLOR_HEX[color] : 'var(--paper)' }}
+          aria-hidden="true"
+        />
+        <span className={styles.caption}>
+          {color ? (
+            <>
+              <span className={styles.swatch} style={{ background: COLOR_HEX[color] }}>
+                <Motif color={color} size={22} />
+              </span>
+              {COLOR_LABEL[color][0]?.toUpperCase()}
+              {COLOR_LABEL[color].slice(1)}
+            </>
+          ) : null}
+        </span>
         <AnimatePresence initial={false}>
           {discard.map((played, i) => {
             const fromMe = played.playerId === meId;
@@ -113,7 +109,7 @@ export function Table({ view, discard, canDraw, drawLabel, colorblind, onDraw }:
                 transition={{ type: 'spring', stiffness: 260, damping: 26 }}
                 style={{ zIndex: i }}
               >
-                <Card card={played.card} colorblind={colorblind} />
+                <Card card={played.card} />
               </motion.div>
             );
           })}
@@ -125,8 +121,8 @@ export function Table({ view, discard, canDraw, drawLabel, colorblind, onDraw }:
               className={styles.penalty}
               role="status"
               aria-label={`Pénalité en cours : ${view.drawStack.total} cartes`}
-              initial={{ scale: 2.2, opacity: 0, rotate: -12 }}
-              animate={{ scale: 1, opacity: 1, rotate: 0 }}
+              initial={{ scale: 2.2, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.4, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 420, damping: 16 }}
             >

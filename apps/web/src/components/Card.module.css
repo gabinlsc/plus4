@@ -2,15 +2,16 @@
   position: relative;
   width: var(--card-w);
   aspect-ratio: 2 / 3;
-  border: 0;
-  padding: 0;
-  border-radius: calc(var(--card-w) * 0.12);
-  background: transparent;
-  box-shadow: var(--shadow-card);
   flex: none;
-  transition:
-    filter 0.2s ease,
-    box-shadow 0.15s ease-out;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--card-w) * 0.1);
+  background: transparent;
+  /* Liseré clair : deux cartes de la même couleur restent bien séparées dans la main. */
+  box-shadow:
+    0 0 0 1.5px #fff,
+    0 0 0 2.5px rgba(22, 33, 63, 0.22);
+  transition: filter 0.2s ease;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -24,59 +25,26 @@
   cursor: pointer;
 }
 
-.clickable:hover {
-  box-shadow: var(--shadow-card-hover);
-}
-
-/* Cartes non jouables : grisées, sans disparaître. */
+/* Cartes non jouables : assombries. Les jouables, elles, dépassent de la main. */
 .dimmed {
-  filter: grayscale(0.9) brightness(0.88) contrast(0.9);
+  filter: brightness(0.62) saturate(0.7);
 }
 
-/* Cartes jouables : pastille verte, l'œil va tout de suite dessus. */
-.playable::after {
-  content: '';
-  position: absolute;
-  top: -7px;
-  right: -7px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--mint);
-  border: 3px solid var(--ink);
-}
-
-.selected {
+.selected,
+.jumpIn {
   box-shadow:
-    0 0 0 3px var(--ink),
-    0 0 0 7px var(--banana),
-    6px 6px 0 7px var(--ink);
+    0 0 0 2px #fff,
+    0 0 0 6px var(--ink);
 }
 
 .jumpIn {
-  animation: jumpPulse 0.9s ease-in-out infinite alternate;
+  animation: jumpPulse 0.7s ease-in-out infinite alternate;
 }
 
 @keyframes jumpPulse {
-  from {
-    box-shadow:
-      0 0 0 3px var(--ink),
-      0 0 0 6px var(--banana),
-      var(--shadow-card);
-  }
   to {
     box-shadow:
-      0 0 0 3px var(--ink),
-      0 0 0 10px var(--banana),
-      var(--shadow-card);
+      0 0 0 2px #fff,
+      0 0 0 9px var(--ink);
   }
-}
-
-.sm {
-  --card-w: clamp(36px, 4.6vw, 52px);
-  box-shadow: 2px 2px 0 var(--ink);
-}
-
-.lg {
-  --card-w: clamp(84px, 11vw, 124px);
 }

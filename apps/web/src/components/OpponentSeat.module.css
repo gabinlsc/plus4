@@ -1,185 +1,189 @@
-/* Chaque adversaire est un petit sticker posé autour de la table. */
 .seat {
+  --body: clamp(64px, 8.4vw, 108px);
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  min-width: 118px;
-  padding: 12px 12px 10px;
-  border-radius: 18px;
-  background: var(--paper);
-  border: var(--bd);
-  box-shadow: var(--shadow);
-  transition:
-    opacity 0.3s ease,
-    background 0.2s ease,
-    transform 0.2s var(--spring);
+  width: 100%;
+  min-width: 0;
+  color: var(--on-wall);
 }
 
-.current {
-  background: var(--banana);
-  transform: rotate(-2deg) translateY(-2px);
-}
-
-.away {
-  opacity: 0.55;
-}
-
-.avatarWrap {
-  position: relative;
-  border-radius: 50%;
-}
-
-.turn {
-  position: absolute;
-  inset: -7px;
-  border-radius: 50%;
-  border: 3px dashed var(--ink);
-}
-
-.timer {
-  position: absolute;
-  inset: -10px;
-  pointer-events: none;
+.note {
+  color: var(--on-wall-muted);
+  font-size: 0.875rem;
+  line-height: 1.25;
+  text-align: center;
 }
 
 .name {
-  font-family: var(--font-display);
+  position: relative;
+  max-width: 100%;
+  padding: 4px 10px;
   font-weight: 700;
-  font-size: 15px;
-  max-width: 140px;
-  white-space: nowrap;
+}
+.name > span:not(.turn, .timer) {
+  position: relative;
+  display: block;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* À qui le tour : l'étiquette claire passe de nom en nom. */
+.turn {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  background: var(--light);
+}
+.current .name {
+  color: var(--ink);
+}
+.timer {
+  position: absolute;
+  inset: auto 0 -7px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--wall-soft);
+  overflow: hidden;
+}
+.timer span {
+  display: block;
+  height: 100%;
+  background: var(--light);
+  transition: width 0.25s linear;
+}
+.timer .low {
+  background: #ff9c86;
 }
 
-.meta {
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-muted);
+.body {
+  width: var(--body);
+  height: var(--body);
+  margin-top: 10px;
+}
+.away .body {
+  opacity: 0.45;
 }
 
+/* Les cartes sont tenues devant, à cheval sur le bord de la table. */
 .fan {
+  --card-w: clamp(26px, 3.2vw, 38px);
   position: relative;
-  height: calc(var(--card-w) * 1.5);
   display: flex;
   justify-content: center;
-  margin-top: 2px;
-  --card-w: clamp(26px, 3vw, 34px);
+  height: calc(var(--card-w) * 1.5);
+  margin-top: calc(var(--body) * -0.12);
 }
-
 .fanCard {
-  margin-left: calc(var(--card-w) * -0.62);
+  margin-left: calc(var(--card-w) * -0.6);
 }
-
 .fanCard:first-child {
   margin-left: 0;
 }
-
 .count {
   position: absolute;
-  right: -16px;
+  right: -18px;
   bottom: -8px;
-  min-width: 26px;
-  height: 26px;
-  border-radius: 999px;
+  min-width: 28px;
+  height: 28px;
   display: grid;
   place-items: center;
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 700;
-  background: var(--paper);
-  color: var(--ink);
-  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
 }
 
-.uno {
-  position: absolute;
-  top: -12px;
-  right: -22px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 700;
-  background: var(--coral);
-  color: var(--ink);
-  border: 2px solid var(--ink);
-  box-shadow: var(--shadow-sm);
-  rotate: 8deg;
-}
-
+.uno,
 .catch {
-  border: var(--bd);
-  border-radius: 999px;
-  padding: 5px 12px;
-  font-family: var(--font-display);
+  position: absolute;
+  z-index: 3;
+  bottom: -12px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--brick);
+  color: #fff;
   font-weight: 700;
-  font-size: 13px;
-  color: var(--ink);
-  background: var(--coral);
-  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+}
+.catch {
+  min-height: 44px;
   cursor: pointer;
+}
+.catch:hover {
+  background: var(--brick-dark);
 }
 
 .emote {
   position: absolute;
-  top: -46px;
-  left: 50%;
-  translate: -50% 0;
-  padding: 4px 10px;
-  border-radius: 14px;
-  background: var(--paper);
-  color: var(--ink);
-  border: var(--bd);
-  box-shadow: var(--shadow-sm);
-  font-size: 20px;
   z-index: 10;
+  top: 24px;
+  right: 0;
+  padding: 4px 8px;
+  border-radius: var(--radius);
+  background: #fff;
+  font-size: 1.6rem;
+  line-height: 1.2;
 }
 
-/* Mobile : sièges compacts pour garder tous les adversaires sur une ligne. */
 @media (max-width: 600px) {
   .seat {
-    min-width: 0;
-    width: 100%;
-    padding: 8px 4px 6px;
-    gap: 3px;
-    border-radius: 14px;
+    --body: min(60px, 100%);
   }
-
+  .body {
+    width: 60px;
+    height: 60px;
+  }
   .name {
-    font-size: 12px;
-    max-width: 72px;
+    padding: 2px 4px;
+    font-size: 0.8125rem;
+    letter-spacing: -0.02em;
   }
-
-  .avatarWrap > span {
-    width: 32px !important;
-    height: 32px !important;
-    font-size: 14px !important;
+  .note {
+    font-size: 0.8rem;
   }
-
   .fan {
-    --card-w: 16px;
+    --card-w: 20px;
+    margin-top: -7px;
   }
-
   .fanCard {
-    margin-left: -10px;
+    margin-left: -15.5px;
   }
-
-  .fanCard > * {
-    --card-w: 18px !important;
-    box-shadow: 1px 1px 0 var(--ink);
-  }
-
   .count {
-    right: -12px;
-    min-width: 22px;
-    height: 22px;
-    font-size: 11px;
-    border-width: 2px;
+    right: -14px;
+    min-width: 25px;
+    height: 25px;
+    font-size: 0.875rem;
+  }
+  .uno,
+  .catch {
+    padding-inline: 8px;
+    font-size: 0.875rem;
+  }
+}
+
+/* Téléphone à l'horizontale : tout se tasse pour garder la main visible. */
+@media (max-height: 500px) {
+  .seat {
+    --body: 46px;
+  }
+  .body {
+    width: 46px;
+    height: 46px;
+    margin-top: 2px;
+  }
+  .note {
+    display: none;
+  }
+  .name {
+    padding-block: 1px;
+    font-size: 0.875rem;
+  }
+  .fan {
+    --card-w: 18px;
   }
 }

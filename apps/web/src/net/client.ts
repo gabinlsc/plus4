@@ -84,8 +84,8 @@ export function createGameClient(socket: UnoSocket, store: AppStore): GameClient
   });
   socket.on('room:closed', (reason) => {
     leaveRoomState(store, reason);
-    if (reason === 'kicked') pushToast(store, 'Tu as été exclu de la room.', 'error');
-    if (reason === 'idle') pushToast(store, 'La room a été fermée pour inactivité.');
+    if (reason === 'kicked') pushToast(store, 'Tu as été exclu du salon.', 'error');
+    if (reason === 'idle') pushToast(store, 'Le salon a été fermé pour inactivité.');
   });
   socket.on('chat:emote', ({ playerId, emote }) => receiveEmote(store, playerId, emote));
 

@@ -2,106 +2,117 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px 12px;
   flex-wrap: wrap;
-  min-height: 56px;
+  min-height: 52px;
 }
 
 .status {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: var(--bd);
-  background: var(--paper);
-  font-family: var(--font-display);
-  font-weight: 600;
-  color: var(--text-muted);
-  box-shadow: var(--shadow-sm);
+  padding: 4px 6px;
+  color: var(--muted);
+  font-weight: 650;
+  font-size: 1.1rem;
 }
-
 .yourTurn {
   color: var(--ink);
-  background: var(--mint);
-  rotate: -1deg;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
 }
 
-.uno {
-  border: var(--bd-lg);
-  border-radius: 999px;
-  padding: 10px 24px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 22px;
-  letter-spacing: 0.04em;
-  color: var(--ink);
-  background: var(--coral);
-  box-shadow: var(--shadow);
+.uno,
+.jump {
+  min-height: 48px;
+  padding: 8px 22px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--brick);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.15rem;
   cursor: pointer;
-  transition: box-shadow 0.15s ease-out;
 }
-
-.uno:hover:not(:disabled) {
-  box-shadow: var(--shadow-sm);
+.uno:hover:not(:disabled),
+.jump:hover {
+  background: var(--brick-dark);
 }
-
 .uno:disabled {
-  background: #e9e6d8;
-  color: #8a8a8a;
-  border-color: #8a8a8a;
-  box-shadow: none;
+  background: #dfddd4;
+  color: var(--muted);
   cursor: not-allowed;
 }
 
-.jump {
-  border: var(--bd-lg);
-  border-radius: 999px;
-  padding: 12px 22px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 20px;
-  color: var(--ink);
-  background: var(--banana);
-  box-shadow: var(--shadow-lg);
-  cursor: pointer;
+.bar {
+  position: relative;
 }
-
 .emotes {
   position: relative;
 }
-
 .emoteMenu {
   position: absolute;
-  bottom: calc(100% + 10px);
+  z-index: 30;
+  bottom: calc(100% + 8px);
   right: 0;
   display: flex;
-  gap: 4px;
   padding: 6px;
-  border-radius: 16px;
-  background: var(--paper);
-  border: var(--bd);
-  box-shadow: var(--shadow);
-  z-index: 30;
+  border-radius: var(--radius);
+  background: var(--ink);
 }
-
 .emoteButton {
-  border: 2px solid transparent;
-  background: transparent;
-  font-size: 22px;
-  padding: 4px 8px;
-  border-radius: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  font-size: 1.5rem;
+  line-height: 1;
   cursor: pointer;
 }
-
 .emoteButton:hover {
-  background: var(--banana);
-  border-color: var(--ink);
+  background: var(--wall-soft);
+}
+.emoteButton:focus-visible {
+  outline-color: var(--light);
+  outline-offset: -3px;
 }
 
 .timer {
+  margin-left: 8px;
   font-variant-numeric: tabular-nums;
 }
-
 .timerLow {
-  color: #c62828;
+  color: var(--bad);
+}
+
+/* Sur téléphone : la phrase d'abord, les boutons dessous. */
+@media (max-width: 600px) {
+  .bar {
+    gap: 8px;
+  }
+  .status {
+    flex-basis: 100%;
+    padding: 0;
+    text-align: center;
+  }
+  .yourTurn {
+    font-size: 1.2rem;
+  }
+  .bar button {
+    padding-inline: 14px;
+  }
+  .bar .emoteButton {
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 600px) {
+  .emotes {
+    position: static;
+  }
+  .emoteMenu {
+    right: auto;
+    left: 50%;
+    bottom: 56px;
+    translate: -50% 0;
+  }
 }

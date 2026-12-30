@@ -22,7 +22,7 @@ test('solo: deal, take a turn, and resume the game after a reload', async ({ pag
   await waitForGame(page);
   expect(await hand(page).count()).toBeGreaterThanOrEqual(7);
   await expect(page.locator('[class*="_seat_"]')).toHaveCount(2);
-  const code = await page.locator('[class*="_chip_"]').first().textContent();
+  const code = await page.locator('[class*="_code_"]').first().textContent();
   expect(code).toMatch(/^P4-/);
 
   // Bots play first (the human deals); wait until it is our turn, then draw.
@@ -30,7 +30,7 @@ test('solo: deal, take a turn, and resume the game after a reload', async ({ pag
   const before = await hand(page).count();
   const choosingColor = (await status(page).textContent())?.includes('Choisis');
   if (choosingColor) {
-    await page.getByRole('button', { name: 'ROUGE' }).click();
+    await page.getByRole('button', { name: 'rouge' }).click();
   } else {
     await drawFromPile(page);
     await expect.poll(() => hand(page).count()).toBeGreaterThan(before);
@@ -39,7 +39,7 @@ test('solo: deal, take a turn, and resume the game after a reload', async ({ pag
   // A reload resumes the same seat through the stored session token.
   await page.reload();
   await waitForGame(page);
-  await expect(page.locator('[class*="_chip_"]').first()).toHaveText(code ?? '');
+  await expect(page.locator('[class*="_code_"]').first()).toHaveText(code ?? '');
 
   expect(errors).toEqual([]);
 });

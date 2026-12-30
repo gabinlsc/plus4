@@ -49,7 +49,7 @@ describe('Game screen', () => {
     const { client } = renderGame();
     await userEvent.click(screen.getByRole('button', { name: 'Joker' }));
     expect(client.intent).not.toHaveBeenCalled();
-    await userEvent.click(screen.getByRole('button', { name: 'VERT' }));
+    await userEvent.click(screen.getByRole('button', { name: 'vert' }));
     expect(client.intent).toHaveBeenCalledWith({
       type: 'PLAY_CARD',
       cardIds: [wild.id],
@@ -84,7 +84,7 @@ describe('Game screen', () => {
       jumpIn: [red7.id],
       settings: { allowJumpIn: true },
     });
-    await userEvent.click(screen.getByRole('button', { name: 'COUPER !' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Couper !' }));
     expect(client.intent).toHaveBeenCalledWith({ type: 'JUMP_IN', cardId: red7.id });
   });
 

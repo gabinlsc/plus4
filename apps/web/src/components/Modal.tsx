@@ -24,9 +24,9 @@ export function Modal({
         aria-modal="true"
         aria-label={label ?? title}
         className={`${ui.panel} ${styles.dialog}`}
-        initial={{ scale: 0.9, y: 20 }}
-        animate={{ scale: 1, y: 0 }}
-        exit={{ scale: 0.95, opacity: 0 }}
+        initial={{ y: 30 }}
+        animate={{ y: 0 }}
+        exit={{ y: 20, opacity: 0 }}
         transition={{ type: 'spring', stiffness: 320, damping: 24 }}
       >
         <h2>{title}</h2>

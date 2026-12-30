@@ -66,7 +66,7 @@ export function RulesPanel({ settings, onChange }: RulesPanelProps) {
         <label>
           <span className={ui.label}>Cartes en main</span>
           <select
-            className={styles.select}
+            className={ui.select}
             disabled={!editable}
             value={settings.initialHandSize}
             onChange={(e) => onChange?.({ initialHandSize: Number(e.target.value) })}
@@ -81,7 +81,7 @@ export function RulesPanel({ settings, onChange }: RulesPanelProps) {
         <label>
           <span className={ui.label}>Temps par tour</span>
           <select
-            className={styles.select}
+            className={ui.select}
             disabled={!editable}
             value={settings.turnTimeoutSec ?? 'off'}
             onChange={(e) =>
@@ -100,7 +100,7 @@ export function RulesPanel({ settings, onChange }: RulesPanelProps) {
         <label>
           <span className={ui.label}>Fin de partie</span>
           <select
-            className={styles.select}
+            className={ui.select}
             disabled={!editable}
             value={scoreTarget ?? 'single'}
             onChange={(e) =>
@@ -122,7 +122,7 @@ export function RulesPanel({ settings, onChange }: RulesPanelProps) {
         <label>
           <span className={ui.label}>Oubli du « Dernière ! »</span>
           <select
-            className={styles.select}
+            className={ui.select}
             disabled={!editable}
             value={settings.unoPenalty.enabled ? settings.unoPenalty.cards : 0}
             onChange={(e) => {

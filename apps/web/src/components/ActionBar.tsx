@@ -48,7 +48,7 @@ export function ActionBar({
   if (myTurn) {
     switch (view.phase.type) {
       case 'AWAITING_CHALLENGE':
-        status = `+${view.drawStack.total} pour toi ! Contester, ${view.settings.allowStackingDrawCards ? 'empiler ' : ''}ou accepter ?`;
+        status = `+${view.drawStack.total} pour toi !${view.settings.allowStackingDrawCards ? ' Tu peux empiler.' : ''}`;
         break;
       case 'AWAITING_PLAY_DRAWN':
         status = 'Joue la carte piochée ou passe.';
@@ -75,8 +75,7 @@ export function ActionBar({
         {status}
         {seconds !== null ? (
           <span className={`${styles.timer} ${seconds <= 5 ? styles.timerLow : ''}`}>
-            {' '}
-            · {seconds}s
+            {seconds} s
           </span>
         ) : null}
       </span>
@@ -86,7 +85,7 @@ export function ActionBar({
           <button type="button" className={`${ui.button} ${ui.primary}`} onClick={onPlaySelected}>
             Poser {selectedCount} carte{selectedCount > 1 ? 's' : ''}
           </button>
-          <button type="button" className={`${ui.button} ${ui.ghost}`} onClick={onClearSelection}>
+          <button type="button" className={ui.button} onClick={onClearSelection}>
             Annuler
           </button>
         </>
@@ -118,8 +117,8 @@ export function ActionBar({
         className={styles.uno}
         disabled={!unoEnabled}
         onClick={onUno}
-        animate={unoEnabled ? { scale: [1, 1.08, 1] } : { scale: 1 }}
-        transition={unoEnabled ? { duration: 0.9, repeat: Infinity } : {}}
+        animate={{ scale: unoEnabled ? [1, 1.12, 1] : 1 }}
+        transition={{ duration: 0.4 }}
       >
         Dernière !
       </motion.button>
@@ -127,12 +126,11 @@ export function ActionBar({
       <div className={styles.emotes}>
         <button
           type="button"
-          className={`${ui.button} ${ui.ghost}`}
-          aria-label="Réactions"
+          className={ui.button}
           aria-expanded={emotesOpen}
           onClick={() => setEmotesOpen((o) => !o)}
         >
-          😀
+          Réagir
         </button>
         <AnimatePresence>
           {emotesOpen ? (

@@ -3,18 +3,20 @@ import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import type { Card as CardModel, CardColor, GameUpdate } from '@uno/shared';
 import { ActionBar, canCallUno } from '../components/ActionBar';
 import { AnchorsProvider } from '../components/anchors';
-import { Avatar } from '../components/Avatar';
 import { ColorPicker } from '../components/ColorPicker';
 import { FlyingCards } from '../components/FlyingCards';
 import { Hand } from '../components/Hand';
-import { OpponentSeat, TimerRing } from '../components/OpponentSeat';
+import { Kitchen } from '../components/Kitchen';
+import { OpponentSeat } from '../components/OpponentSeat';
+import { Report } from '../components/Report';
 import { Results } from '../components/Results';
 import { SwapPicker } from '../components/SwapPicker';
 import { Table } from '../components/Table';
+import { TableDecor } from '../components/TableDecor';
+import { TopBar } from '../components/TopBar';
 import { errorMessage } from '../lib/messages';
 import { useApp, useClient, useStoreApi } from '../net/context';
 import { pushToast, triggerShake } from '../store/store';
-import ui from '../styles/ui.module.css';
 import actionStyles from '../components/ActionBar.module.css';
 import styles from './Game.module.css';
 
@@ -29,7 +31,6 @@ export function Game({ update }: { update: GameUpdate }) {
   const lastEvents = useApp((s) => s.lastEvents);
   const shake = useApp((s) => s.shake);
   const emotes = useApp((s) => s.emotes);
-  const colorblind = useApp((s) => s.prefs.colorblind);
   const lobby = useApp((s) => s.lobby);
   const [selected, setSelected] = useState<readonly string[]>([]);
   const [pendingWild, setPendingWild] = useState<PendingWild>(null);
@@ -46,7 +47,12 @@ export function Game({ update }: { update: GameUpdate }) {
   }, [view.seats, me.id]);
   const nameOf = (id: string) => view.seats.find((s) => s.id === id)?.name ?? '?';
   const autopilotIds = new Set(lobby?.seats.filter((s) => s.autopilot).map((s) => s.id) ?? []);
+  const levelOf = (id: string) => lobby?.seats.find((s) => s.id === id)?.botDifficulty;
   const isHost = lobby?.hostId === me.id;
+  const extras = [
+    view.settings.allowJumpIn ? 'interception' : '',
+    view.settings.allowStackingDrawCards ? 'empilement' : '',
+  ].filter(Boolean);
 
   // Reset local selection and trigger the deal animation on new event batches.
   if (seenSeq !== eventSeq) {
@@ -131,25 +137,18 @@ export function Game({ update }: { update: GameUpdate }) {
     <AnchorsProvider>
       <LayoutGroup>
         <div className={styles.screen}>
-          <div className={styles.topBar}>
-            <div className={styles.topInfo}>
-              {lobby ? <span className={ui.chip}>{lobby.code}</span> : null}
-              <span className={ui.chip}>Manche {view.round}</span>
-              {view.settings.allowJumpIn ? <span className={ui.chip}>Interception</span> : null}
-              {view.settings.allowStackingDrawCards ? (
-                <span className={ui.chip}>Empilement</span>
-              ) : null}
-            </div>
-            <button
-              type="button"
-              className={`${ui.button} ${ui.ghost}`}
-              onClick={() => client.leaveRoom()}
-            >
-              Quitter
-            </button>
-          </div>
-
-          <div className={styles.arena}>
+          <div className={styles.wall}>
+            <Kitchen calm />
+            <TopBar onLeave={() => client.leaveRoom()}>
+              <p className={styles.info}>
+                {lobby ? <strong className={styles.code}>{lobby.code}</strong> : null}
+                <span>Manche {view.round}</span>
+                {extras.length > 0 ? (
+                  <span className={styles.extras}>Avec {extras.join(' et ')}</span>
+                ) : null}
+              </p>
+              <Report onWall />
+            </TopBar>
             <div className={styles.opponents}>
               {opponents.map((seat) => (
                 <div key={seat.id} className={styles.opponentSlot}>
@@ -159,6 +158,7 @@ export function Game({ update }: { update: GameUpdate }) {
                     turnDeadline={turnDeadline}
                     turnSeconds={view.settings.turnTimeoutSec}
                     autopilot={autopilotIds.has(seat.id)}
+                    level={levelOf(seat.id)}
                     emote={emotes[seat.id]}
                     onCatch={
                       seat.uno.vulnerable && view.settings.unoPenalty.enabled
@@ -169,12 +169,15 @@ export function Game({ update }: { update: GameUpdate }) {
                 </div>
               ))}
             </div>
+          </div>
+
+          <div className={styles.arena}>
+            <TableDecor />
             <Table
               view={view}
               discard={discard}
               canDraw={canDraw}
               drawLabel={drawLabel}
-              colorblind={colorblind}
               onDraw={() => void client.intent({ type: 'DRAW' })}
             />
             <AnimatePresence>
@@ -182,15 +185,15 @@ export function Game({ update }: { update: GameUpdate }) {
                 <motion.button
                   type="button"
                   className={`${actionStyles.jump} ${styles.jumpButton}`}
-                  initial={{ scale: 0, rotate: -10 }}
-                  animate={{ scale: 1, rotate: 0 }}
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
                   exit={{ scale: 0 }}
                   onClick={() => {
                     const cardId = view.jumpInCardIds[0];
                     if (cardId) void client.intent({ type: 'JUMP_IN', cardId });
                   }}
                 >
-                  COUPER !
+                  Couper !
                 </motion.button>
               ) : null}
             </AnimatePresence>
@@ -226,22 +229,13 @@ export function Game({ update }: { update: GameUpdate }) {
               myTurn={myTurn}
               shake={shake}
               dealSeq={dealSeq}
-              colorblind={colorblind}
               onCardClick={onCardClick}
             />
-            <div className={styles.meName}>
-              <span style={{ position: 'relative', display: 'inline-flex' }}>
-                <Avatar name={me.name} size={28} />
-                {myTurn ? (
-                  <TimerRing deadline={turnDeadline} total={view.settings.turnTimeoutSec} />
-                ) : null}
-              </span>
-              {me.name}
-              {me.score > 0 ? <span className={ui.chip}>{me.score} pts</span> : null}
-              {me.uno.declared && me.hand.length === 1 ? (
-                <span className={ui.chip}>Dernière annoncée</span>
-              ) : null}
-            </div>
+            <p className={styles.meName}>
+              <strong>{me.name}</strong>
+              {me.score > 0 ? <span>{me.score} pts</span> : null}
+              {me.uno.declared && me.hand.length === 1 ? <span>Dernière annoncée</span> : null}
+            </p>
           </div>
         </div>
 
@@ -267,6 +261,7 @@ export function Game({ update }: { update: GameUpdate }) {
               key="results"
               view={view}
               isHost={isHost}
+              levelOf={levelOf}
               onRematch={() => {
                 void client.rematch().then((ok) => {
                   if (ok && lobby?.mode === 'solo') void client.start();
