@@ -11,16 +11,8 @@ export function generateRoomCode(isTaken: (code: string) => boolean): string {
   throw new Error('Unable to allocate a room code');
 }
 
-const BOT_NAMES = [
-  'Robo Rita',
-  'Captain Card',
-  'Mister Plus4',
-  'Lady Reverse',
-  'Plus Quatro',
-  'Skipper',
-  'Wild Willy',
-  'Deckard',
-];
+/** Les bots sont des robots de cuisine ; le client dessine l'appareil d'après ce nom. */
+const BOT_NAMES = ['Grille-pain', 'Cafetière', 'Bouilloire', 'Mixeur', 'Micro-ondes'];
 
 export function pickBotName(taken: ReadonlySet<string>): string {
   const free = BOT_NAMES.find((n) => !taken.has(n));

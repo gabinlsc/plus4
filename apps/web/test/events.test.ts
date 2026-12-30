@@ -71,6 +71,6 @@ describe('describeEvent', () => {
 describe('errorMessage', () => {
   it('has a French message for rule violations and lobby errors', () => {
     expect(errorMessage('JUMP_IN_NOT_IDENTICAL')).toMatch(/exactement la même carte/);
-    expect(errorMessage('ROOM_FULL')).toMatch(/complète/);
+    expect(errorMessage('ROOM_FULL')).toMatch(/complet/);
   });
 });

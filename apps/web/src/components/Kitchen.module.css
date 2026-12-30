@@ -1,0 +1,67 @@
+.kitchen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lamp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(900px, 66%);
+  height: 100%;
+  overflow: visible;
+}
+
+.window {
+  position: absolute;
+  top: 96px;
+  left: max(300px, calc(50% - 250px));
+  width: 170px;
+}
+
+/* En partie : la lampe au centre, la fenêtre au bord. */
+.calm .lamp {
+  right: 50%;
+  translate: 50% 0;
+  width: min(760px, 100%);
+}
+.calm .window {
+  top: 76px;
+  left: auto;
+  right: 3%;
+  width: 116px;
+}
+
+@media (max-width: 1080px) {
+  .window {
+    top: 24px;
+    left: auto;
+    right: 20px;
+    width: 120px;
+  }
+  .lamp {
+    width: 100%;
+  }
+  .calm .window {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .window {
+    top: 14px;
+    right: 12px;
+    width: 104px;
+  }
+}
+@media (max-width: 760px) {
+  .lamp {
+    display: none;
+  }
+}
+@media (max-height: 500px) {
+  .calm .lamp {
+    display: none;
+  }
+}

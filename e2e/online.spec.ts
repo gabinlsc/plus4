@@ -20,14 +20,14 @@ test('online: create, join by link, configure, start and play', async ({ browser
   await host.goto('/');
   await enterName(host, 'Alice');
   await host.getByRole('tab', { name: 'En ligne' }).click();
-  await host.getByRole('button', { name: 'Créer la room' }).click();
-  const code = (await host.locator('p[class*="_code_"]').textContent()) ?? '';
+  await host.getByRole('button', { name: 'Créer le salon' }).click();
+  const code = (await host.locator('span[class*="_code_"]').textContent()) ?? '';
   expect(code).toMatch(/^P4-[2-9A-HJ-NP-Z]{4}$/);
 
   // Guest opens the invitation link: online tab and code are prefilled.
   await guest.goto(`/?room=${code}`);
   await enterName(guest, 'Bob');
-  await guest.getByRole('button', { name: 'Rejoindre la room' }).click();
+  await guest.getByRole('button', { name: 'Rejoindre le salon' }).click();
   await expect(host.getByText('Bob', { exact: true })).toBeVisible();
 
   // Only the host edits the rules; the guest sees them live.
@@ -37,7 +37,7 @@ test('online: create, join by link, configure, start and play', async ({ browser
   await expect(guestSwitch).toBeDisabled();
 
   await guest.getByRole('button', { name: 'Je suis prêt' }).click();
-  await expect(host.getByText('✓ Prêt')).toBeVisible();
+  await expect(host.getByText('Prêt', { exact: true })).toBeVisible();
 
   await host.getByRole('button', { name: 'Lancer la partie' }).click();
   await waitForGame(host);
@@ -58,7 +58,7 @@ test('online: create, join by link, configure, start and play', async ({ browser
   }
 
   // Emotes reach the other player.
-  await host.getByRole('button', { name: 'Réactions' }).click();
+  await host.getByRole('button', { name: 'Réagir' }).click();
   await host.getByRole('button', { name: '🔥' }).click();
   await expect(guest.getByText('🔥')).toBeVisible();
 
@@ -72,6 +72,6 @@ test('online: joining an unknown room explains the error', async ({ page }) => {
   await enterName(page, 'Eve');
   await page.getByRole('tab', { name: 'En ligne' }).click();
   await page.getByPlaceholder('P4-XXXX').fill('P4-ZZZZ');
-  await page.getByRole('button', { name: 'Rejoindre la room' }).click();
-  await expect(page.getByRole('alert')).toHaveText('Room introuvable. Vérifie le code.');
+  await page.getByRole('button', { name: 'Rejoindre le salon' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Salon introuvable. Vérifie le code.');
 });

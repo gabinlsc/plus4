@@ -1,7 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import type { Emote, PublicPlayerState } from '@uno/shared';
+import type { BotDifficulty, Emote, PublicPlayerState } from '@uno/shared';
 import { useCountdown } from '../lib/useCountdown';
-import ui from '../styles/ui.module.css';
 import { useAnchors } from './anchors';
 import { Avatar } from './Avatar';
 import { Card } from './Card';
@@ -13,51 +12,51 @@ export interface OpponentSeatProps {
   readonly turnDeadline: number | null;
   readonly turnSeconds: number | null;
   readonly autopilot: boolean;
+  readonly level: BotDifficulty | undefined;
   readonly emote: { emote: Emote; seq: number } | undefined;
   readonly onCatch: (() => void) | undefined;
 }
 
 const MAX_FAN = 8;
 
-export function TimerRing({ deadline, total }: { deadline: number | null; total: number | null }) {
+/** Le temps qui reste au joueur en cours, sous son nom. */
+function TimerBar({ deadline, total }: { deadline: number | null; total: number | null }) {
   const left = useCountdown(deadline);
   if (left === null || total === null) return null;
-  const ratio = Math.max(0, Math.min(1, left / total));
-  const r = 30;
-  const c = 2 * Math.PI * r;
   return (
-    <svg className={styles.timer} viewBox="0 0 64 64" aria-label={`${left} secondes restantes`}>
-      <circle
-        cx={32}
-        cy={32}
-        r={r}
-        fill="none"
-        stroke={left <= 5 ? 'var(--danger)' : 'var(--ink)'}
-        strokeWidth={4}
-        strokeDasharray={c}
-        strokeDashoffset={c * (1 - ratio)}
-        strokeLinecap="round"
-        transform="rotate(-90 32 32)"
-        style={{ transition: 'stroke-dashoffset 0.25s linear' }}
+    <span className={styles.timer} role="img" aria-label={`${left} secondes restantes`}>
+      <span
+        className={left <= 5 ? styles.low : ''}
+        style={{ width: `${Math.min(100, (left / total) * 100)}%` }}
       />
-    </svg>
+    </span>
   );
 }
 
+/** Un adversaire assis en face : son nom, sa tasse ou son robot, et ses cartes devant lui. */
 export function OpponentSeat({
   seat,
   isCurrent,
   turnDeadline,
   turnSeconds,
   autopilot,
+  level,
   emote,
   onCatch,
 }: OpponentSeatProps) {
   const anchors = useAnchors();
   const shown = Math.min(seat.handCount, MAX_FAN);
+  const away = !seat.connected && !seat.isBot;
+  const note = autopilot
+    ? 'Un robot joue pour lui'
+    : away
+      ? 'Hors ligne'
+      : seat.score > 0
+        ? `${seat.score} pts`
+        : '';
   return (
     <div
-      className={`${styles.seat} ${isCurrent ? styles.current : ''} ${seat.connected || seat.isBot ? '' : styles.away}`}
+      className={`${styles.seat} ${isCurrent ? styles.current : ''} ${away ? styles.away : ''}`}
       ref={anchors.ref(`seat:${seat.id}`)}
     >
       <AnimatePresence>
@@ -73,36 +72,25 @@ export function OpponentSeat({
           </motion.div>
         ) : null}
       </AnimatePresence>
-      <div className={styles.avatarWrap}>
-        <Avatar name={seat.name} isBot={seat.isBot || autopilot} />
+
+      {note ? <span className={styles.note}>{note}</span> : null}
+      <span className={styles.name}>
         {isCurrent ? (
           <motion.span
             className={styles.turn}
-            layoutId="turn-ring"
+            layoutId="turn"
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           />
         ) : null}
-        {isCurrent ? <TimerRing deadline={turnDeadline} total={turnSeconds} /> : null}
-        <AnimatePresence>
-          {seat.handCount === 1 && seat.uno.declared ? (
-            <motion.span
-              className={styles.uno}
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0 }}
-            >
-              DERNIÈRE
-            </motion.span>
-          ) : null}
-        </AnimatePresence>
+        <span>{seat.name}</span>
+        {isCurrent ? <TimerBar deadline={turnDeadline} total={turnSeconds} /> : null}
+      </span>
+
+      <div className={styles.body}>
+        <Avatar name={seat.name} isBot={seat.isBot} level={level} size="100%" />
       </div>
-      <div className={styles.name}>{seat.name}</div>
-      <div className={styles.meta}>
-        {autopilot ? <span className={ui.chip}>Auto</span> : null}
-        {!seat.connected && !seat.isBot ? <span className={ui.chip}>Hors ligne</span> : null}
-        <span>{seat.score > 0 ? `${seat.score} pts` : null}</span>
-      </div>
-      <div className={styles.fan} aria-label={`${seat.handCount} cartes`}>
+
+      <div className={styles.fan} role="group" aria-label={`${seat.handCount} cartes`}>
         <AnimatePresence initial={false}>
           {Array.from({ length: shown }, (_, i) => (
             <motion.div
@@ -112,7 +100,7 @@ export function OpponentSeat({
               animate={{ y: 0, opacity: 1, rotate: (i - (shown - 1) / 2) * 5 }}
               exit={{ y: 10, opacity: 0 }}
             >
-              <Card card={null} size="sm" />
+              <Card card={null} />
             </motion.div>
           ))}
         </AnimatePresence>
@@ -125,6 +113,7 @@ export function OpponentSeat({
           {seat.handCount}
         </motion.span>
       </div>
+
       <AnimatePresence>
         {onCatch ? (
           <motion.button
@@ -132,12 +121,20 @@ export function OpponentSeat({
             className={styles.catch}
             onClick={onCatch}
             initial={{ scale: 0 }}
-            animate={{ scale: [1, 1.12, 1] }}
+            animate={{ scale: 1 }}
             exit={{ scale: 0 }}
-            transition={{ duration: 0.6, repeat: Infinity }}
           >
             Contre !
           </motion.button>
+        ) : seat.handCount === 1 && seat.uno.declared ? (
+          <motion.span
+            className={styles.uno}
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            exit={{ scale: 0 }}
+          >
+            Dernière !
+          </motion.span>
         ) : null}
       </AnimatePresence>
     </div>

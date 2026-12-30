@@ -1,147 +1,139 @@
-.panel {
-  position: relative;
-  background: var(--paper);
-  border: var(--bd-lg);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-lg);
-  padding: 24px;
-}
-
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 18px;
-  border-radius: 14px;
-  border: var(--bd);
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: var(--radius);
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 16px;
+  font-weight: 650;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
   cursor: pointer;
-  box-shadow: var(--shadow);
-  transition:
-    transform 0.15s var(--spring),
-    box-shadow 0.15s ease-out;
+  transition: background-color 0.15s;
 }
 
 .button:hover:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: var(--shadow-sm);
-}
-
-.button:active:not(:disabled) {
-  transform: translate(4px, 4px);
-  box-shadow: 0 0 0 var(--ink);
+  background: var(--shade-hover);
 }
 
 .button:disabled {
-  opacity: 0.5;
   cursor: not-allowed;
-  box-shadow: var(--shadow-sm);
+  color: var(--muted);
 }
 
 .primary {
-  background: var(--banana);
+  background: var(--ink);
+  color: #fff;
+}
+
+.primary:hover:not(:disabled) {
+  background: #2a3a68;
+}
+
+.primary:disabled {
+  background: #dadce0;
 }
 
 .danger {
-  background: var(--coral);
+  background: var(--brick);
+  color: #fff;
 }
 
-.ghost {
-  background: var(--paper);
-  box-shadow: var(--shadow-sm);
+.danger:hover:not(:disabled) {
+  background: var(--brick-dark);
 }
 
-.ghost:hover:not(:disabled) {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 var(--ink);
+/* Bouton discret posé sur le mur. */
+.onWall {
+  background: var(--wall-soft);
+  color: var(--on-wall);
 }
 
-.input {
+.onWall:hover:not(:disabled) {
+  background: #42588f;
+}
+
+.onWall:focus-visible {
+  outline-color: var(--light);
+}
+
+.input,
+.select {
   width: 100%;
-  padding: 12px 14px;
-  border-radius: 14px;
-  border: var(--bd);
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 1.5px solid #8c9ab3;
+  border-radius: var(--radius);
   background: var(--paper);
-  color: var(--ink);
   font-weight: 600;
-  outline: none;
-  box-shadow: var(--shadow-sm);
-  transition:
-    background 0.15s ease,
-    transform 0.15s var(--spring);
 }
 
 .input::placeholder {
-  color: #7a7a7a;
+  color: #68738c;
   font-weight: 500;
+  opacity: 1;
 }
 
-.input:focus {
-  background: #fffbe0;
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 var(--ink);
+.input:focus,
+.select:focus {
+  border-color: var(--ink);
+  outline: 2px solid var(--ink);
+  outline-offset: 0;
 }
 
 .label {
   display: block;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+  font-weight: 650;
 }
 
 .muted {
-  color: var(--text-muted);
+  color: var(--muted);
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
+.panel {
+  padding: 26px;
   background: var(--paper);
-  border: 2px solid var(--ink);
-  white-space: nowrap;
 }
 
 .segmented {
   display: inline-flex;
-  padding: 4px;
+  flex-wrap: wrap;
   gap: 4px;
-  border-radius: 14px;
-  background: var(--paper);
-  border: var(--bd);
-  box-shadow: var(--shadow-sm);
 }
 
 .segment {
-  padding: 8px 14px;
-  border-radius: 10px;
-  border: 2px solid transparent;
-  background: transparent;
-  font-family: var(--font-display);
-  font-weight: 600;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--wall-soft);
+  color: var(--on-wall);
+  font-weight: 650;
   cursor: pointer;
-  color: var(--ink);
-  transition: background 0.15s ease;
 }
 
 .segment:hover {
-  background: var(--bg);
+  background: #42588f;
 }
 
 .segmentActive,
 .segmentActive:hover {
-  background: var(--banana);
-  border-color: var(--ink);
+  background: var(--light);
+  color: var(--ink);
+}
+
+.segment:focus-visible {
+  outline-color: var(--light);
+}
+
+@media (max-width: 360px) {
+  .segment {
+    padding-inline: 11px;
+  }
 }

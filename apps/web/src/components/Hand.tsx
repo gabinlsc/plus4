@@ -16,7 +16,6 @@ export interface HandProps {
   readonly shake: number;
   /** Increments when a new deal happens: cards fly in one by one. */
   readonly dealSeq: number;
-  readonly colorblind: boolean;
   readonly onCardClick: (card: CardModel) => void;
 }
 
@@ -32,7 +31,6 @@ export function Hand({
   myTurn,
   shake,
   dealSeq,
-  colorblind,
   onCardClick,
 }: HandProps) {
   const anchors = useAnchors();
@@ -92,7 +90,7 @@ export function Hand({
   return (
     <div className={styles.wrap} ref={containerRef}>
       <motion.div
-        className={`${styles.hand} ${myTurn ? styles.myTurn : ''}`}
+        className={styles.hand}
         animate={controls}
         ref={anchors.ref('hand')}
         role="list"
@@ -116,13 +114,13 @@ export function Hand({
                 initial={{ ...fromDeck, opacity: 0, rotate: -20, scale: 0.7 }}
                 animate={{
                   x: 0,
-                  y: selected ? -28 + lift : lift,
+                  y: lift - (selected ? 34 : playable ? 16 : 0),
                   opacity: 1,
                   rotate,
                   scale: 1,
                 }}
                 exit={{ opacity: 0, scale: 0.8 }}
-                whileHover={{ y: lift - 22, scale: 1.04, zIndex: 100 }}
+                whileHover={{ y: lift - 34, zIndex: 100 }}
                 transition={{
                   type: 'spring',
                   stiffness: 300,
@@ -132,11 +130,9 @@ export function Hand({
               >
                 <Card
                   card={card}
-                  playable={playable}
                   jumpIn={jump}
                   selected={selected}
                   dimmed={myTurn && !playable && !selected}
-                  colorblind={colorblind}
                   onClick={() => onCardClick(card)}
                 />
               </motion.div>

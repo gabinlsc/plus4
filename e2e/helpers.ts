@@ -30,7 +30,7 @@ export async function drawFromPile(page: Page): Promise<void> {
 }
 
 export async function enterName(page: Page, name: string): Promise<void> {
-  await page.getByPlaceholder('Ex : Gabin').fill(name);
+  await page.getByLabel('Ton pseudo').fill(name);
 }
 
 export async function seatCardCount(page: Page, seatName: string): Promise<number> {

@@ -6,12 +6,6 @@ import { AppProvider } from './net/context';
 import { createSocket } from './net/socket';
 import { setupPwa } from './lib/pwa';
 import { createAppStore } from './store/store';
-import '@fontsource/fredoka/500.css';
-import '@fontsource/fredoka/600.css';
-import '@fontsource/fredoka/700.css';
-import '@fontsource/space-grotesk/400.css';
-import '@fontsource/space-grotesk/500.css';
-import '@fontsource/space-grotesk/700.css';
 import './styles/global.css';
 
 setupPwa(import.meta.env.PROD);
